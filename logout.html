@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Déconnexion</title>
+    <script type="module">
+        import { auth } from './assets/js/firebase-config.js';
+        import { signOut } from "firebase/auth";
+      
+        signOut(auth).then(() => {
+          window.location.href = 'login.html';
+        });
+      </script>
+</head>
+<body>
+    <p>Déconnexion en cours...</p>
+</body>
+</html>

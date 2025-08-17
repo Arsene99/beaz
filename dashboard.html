@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de bord - Annonces</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        /* Styles du tableau de bord */
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .user-info {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .user-info h2 {
+            color: #a30fa5;
+            margin-bottom: 10px;
+        }
+        
+        .logout-btn {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        .logout-btn:hover {
+            background-color: #c82333;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="user-info">
+            <h2>Bienvenue, <span id="username"></span>!</h2>
+            <p>Email: <span id="user-email"></span></p>
+            <button id="logout-btn" class="logout-btn">Déconnexion</button>
+        </div>
+        
+        <!-- Contenu du tableau de bord sera ajouté ici -->
+    </div>
+
+    <script type="module">
+        import { auth, db } from './assets/js/firebase-config.js';
+        import { protectRoute, redirect } from './assets/js/utils.js';
+        import { signOut } from "firebase/auth";
+        import { doc, getDoc } from "firebase/firestore";
+      
+        document.addEventListener('DOMContentLoaded', async () => {
+          const user = await protectRoute();
+          if (!user) return;
+          
+          document.getElementById('username').textContent = user.displayName || 'Utilisateur';
+          document.getElementById('user-email').textContent = user.email;
+          
+          document.getElementById('logout-btn').addEventListener('click', () => {
+            signOut(auth).then(() => {
+              redirect('login.html');
+            });
+          });
+          
+          const userDoc = await getDoc(doc(db, "users", user.uid));
+          if (userDoc.exists()) {
+            const userData = userDoc.data();
+            if (userData.username) {
+              document.getElementById('username').textContent = userData.username;
+            }
+          }
+        });
+      </script>
+      
+</body>
+</html>

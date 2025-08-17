@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annonces</title>
+    <!-- Ajout du style de base -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <script type="module">
+        import { protectRoute, redirect } from './assets/js/utils.js';
+        
+        // Gestion de la redirection en fonction de l'état d'authentification
+        protectRoute().then(user => {
+            if (user) {
+                redirect('dashboard.html');
+            } else {
+                redirect('login.html');
+            }
+        });
+    </script>
+</body>
+</html>
